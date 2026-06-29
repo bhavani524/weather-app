@@ -1,0 +1,58 @@
+const cities = {
+  // India
+  delhi:         { city:'Delhi',         country:'IN', temp:38, feels:42, humidity:45, wind:12, pressure:1002, vis:4.0,  condition:'Haze',         desc:'Hazy conditions',  code:721 },
+  mumbai:        { city:'Mumbai',        country:'IN', temp:32, feels:37, humidity:88, wind:18, pressure:1005, vis:3.5,  condition:'Rain',         desc:'Heavy rain',       code:502 },
+  hyderabad:     { city:'Hyderabad',     country:'IN', temp:34, feels:37, humidity:55, wind:14, pressure:1006, vis:8.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  bangalore:     { city:'Bangalore',     country:'IN', temp:27, feels:29, humidity:65, wind:10, pressure:1010, vis:9.0,  condition:'Clear',        desc:'Clear sky',        code:800 },
+  chennai:       { city:'Chennai',       country:'IN', temp:35, feels:40, humidity:80, wind:16, pressure:1004, vis:7.0,  condition:'Rain',         desc:'Light rain',       code:500 },
+  kolkata:       { city:'Kolkata',       country:'IN', temp:33, feels:39, humidity:82, wind:9,  pressure:1003, vis:5.0,  condition:'Clouds',       desc:'Overcast clouds',  code:804 },
+  pune:          { city:'Pune',          country:'IN', temp:29, feels:31, humidity:60, wind:12, pressure:1008, vis:9.5,  condition:'Clear',        desc:'Clear sky',        code:800 },
+  ahmedabad:     { city:'Ahmedabad',     country:'IN', temp:40, feels:44, humidity:30, wind:15, pressure:1000, vis:6.0,  condition:'Clear',        desc:'Sunny',            code:800 },
+  jaipur:        { city:'Jaipur',        country:'IN', temp:42, feels:46, humidity:25, wind:18, pressure:999,  vis:7.0,  condition:'Clear',        desc:'Hot and sunny',    code:800 },
+  surat:         { city:'Surat',         country:'IN', temp:36, feels:40, humidity:70, wind:14, pressure:1003, vis:7.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  lucknow:       { city:'Lucknow',       country:'IN', temp:37, feels:43, humidity:50, wind:10, pressure:1001, vis:5.5,  condition:'Haze',         desc:'Hazy',             code:721 },
+  nagpur:        { city:'Nagpur',        country:'IN', temp:36, feels:40, humidity:55, wind:12, pressure:1004, vis:7.5,  condition:'Clouds',       desc:'Scattered clouds', code:803 },
+  indore:        { city:'Indore',        country:'IN', temp:33, feels:36, humidity:58, wind:13, pressure:1007, vis:8.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  patna:         { city:'Patna',         country:'IN', temp:36, feels:42, humidity:72, wind:8,  pressure:1002, vis:5.0,  condition:'Clouds',       desc:'Overcast',         code:804 },
+  kochi:         { city:'Kochi',         country:'IN', temp:29, feels:33, humidity:82, wind:16, pressure:1009, vis:8.0,  condition:'Rain',         desc:'Light rain',       code:500 },
+  coimbatore:    { city:'Coimbatore',    country:'IN', temp:30, feels:33, humidity:68, wind:14, pressure:1008, vis:9.0,  condition:'Clouds',       desc:'Scattered clouds', code:803 },
+  visakhapatnam: { city:'Visakhapatnam', country:'IN', temp:31, feels:35, humidity:78, wind:18, pressure:1007, vis:8.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  bhopal:        { city:'Bhopal',        country:'IN', temp:32, feels:35, humidity:60, wind:11, pressure:1007, vis:8.5,  condition:'Rain',         desc:'Light rain',       code:500 },
+  // Asia
+  tokyo:         { city:'Tokyo',         country:'JP', temp:28, feels:31, humidity:78, wind:14, pressure:1008, vis:8.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  beijing:       { city:'Beijing',       country:'CN', temp:33, feels:36, humidity:50, wind:16, pressure:1004, vis:5.0,  condition:'Haze',         desc:'Hazy',             code:721 },
+  shanghai:      { city:'Shanghai',      country:'CN', temp:31, feels:35, humidity:70, wind:13, pressure:1006, vis:7.0,  condition:'Clouds',       desc:'Broken clouds',    code:803 },
+  seoul:         { city:'Seoul',         country:'KR', temp:26, feels:28, humidity:60, wind:11, pressure:1012, vis:9.5,  condition:'Clear',        desc:'Clear sky',        code:800 },
+  singapore:     { city:'Singapore',     country:'SG', temp:31, feels:36, humidity:84, wind:10, pressure:1009, vis:8.0,  condition:'Thunderstorm', desc:'Thunderstorm',     code:211 },
+  bangkok:       { city:'Bangkok',       country:'TH', temp:34, feels:40, humidity:80, wind:8,  pressure:1005, vis:7.0,  condition:'Rain',         desc:'Moderate rain',    code:501 },
+  dubai:         { city:'Dubai',         country:'AE', temp:42, feels:46, humidity:40, wind:15, pressure:999,  vis:8.0,  condition:'Clear',        desc:'Sunny and hot',    code:800 },
+  riyadh:        { city:'Riyadh',        country:'SA', temp:45, feels:43, humidity:10, wind:20, pressure:998,  vis:6.0,  condition:'Clear',        desc:'Very hot',         code:800 },
+  istanbul:      { city:'Istanbul',      country:'TR', temp:22, feels:21, humidity:65, wind:20, pressure:1012, vis:9.0,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  karachi:       { city:'Karachi',       country:'PK', temp:36, feels:39, humidity:55, wind:20, pressure:1002, vis:6.5,  condition:'Clear',        desc:'Sunny',            code:800 },
+  dhaka:         { city:'Dhaka',         country:'BD', temp:34, feels:40, humidity:82, wind:10, pressure:1004, vis:5.5,  condition:'Rain',         desc:'Heavy rain',       code:502 },
+  // Europe
+  london:        { city:'London',        country:'GB', temp:18, feels:16, humidity:72, wind:18, pressure:1013, vis:9.0,  condition:'Clouds',       desc:'Overcast clouds',  code:804 },
+  paris:         { city:'Paris',         country:'FR', temp:21, feels:20, humidity:65, wind:14, pressure:1015, vis:10.0, condition:'Clear',        desc:'Clear sky',        code:800 },
+  berlin:        { city:'Berlin',        country:'DE', temp:19, feels:18, humidity:60, wind:16, pressure:1016, vis:10.0, condition:'Clouds',       desc:'Scattered clouds', code:803 },
+  madrid:        { city:'Madrid',        country:'ES', temp:28, feels:27, humidity:35, wind:14, pressure:1018, vis:10.0, condition:'Clear',        desc:'Sunny',            code:800 },
+  rome:          { city:'Rome',          country:'IT', temp:26, feels:25, humidity:50, wind:12, pressure:1016, vis:10.0, condition:'Clear',        desc:'Clear sky',        code:800 },
+  amsterdam:     { city:'Amsterdam',     country:'NL', temp:16, feels:14, humidity:78, wind:22, pressure:1010, vis:8.0,  condition:'Rain',         desc:'Light rain',       code:500 },
+  moscow:        { city:'Moscow',        country:'RU', temp:16, feels:14, humidity:65, wind:14, pressure:1014, vis:9.0,  condition:'Clouds',       desc:'Overcast clouds',  code:804 },
+  athens:        { city:'Athens',        country:'GR', temp:30, feels:29, humidity:40, wind:14, pressure:1018, vis:10.0, condition:'Clear',        desc:'Hot and sunny',    code:800 },
+  // Americas
+  'new york':    { city:'New York',      country:'US', temp:24, feels:26, humidity:62, wind:18, pressure:1015, vis:10.0, condition:'Clear',        desc:'Clear sky',        code:800 },
+  'los angeles': { city:'Los Angeles',   country:'US', temp:26, feels:25, humidity:55, wind:12, pressure:1018, vis:10.0, condition:'Clear',        desc:'Sunny',            code:800 },
+  chicago:       { city:'Chicago',       country:'US', temp:20, feels:19, humidity:60, wind:28, pressure:1013, vis:9.5,  condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  miami:         { city:'Miami',         country:'US', temp:31, feels:36, humidity:80, wind:16, pressure:1010, vis:9.0,  condition:'Rain',         desc:'Light rain',       code:500 },
+  toronto:       { city:'Toronto',       country:'CA', temp:20, feels:19, humidity:58, wind:16, pressure:1015, vis:9.5,  condition:'Clear',        desc:'Clear sky',        code:800 },
+  'sao paulo':   { city:'São Paulo',     country:'BR', temp:22, feels:23, humidity:75, wind:10, pressure:1015, vis:8.0,  condition:'Rain',         desc:'Light rain',       code:500 },
+  // Africa
+  cairo:         { city:'Cairo',         country:'EG', temp:38, feels:36, humidity:20, wind:18, pressure:1002, vis:6.0,  condition:'Clear',        desc:'Hot and sunny',    code:800 },
+  lagos:         { city:'Lagos',         country:'NG', temp:30, feels:34, humidity:85, wind:12, pressure:1010, vis:7.0,  condition:'Rain',         desc:'Heavy rain',       code:502 },
+  nairobi:       { city:'Nairobi',       country:'KE', temp:22, feels:21, humidity:65, wind:10, pressure:1020, vis:10.0, condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  // Oceania
+  sydney:        { city:'Sydney',        country:'AU', temp:16, feels:14, humidity:65, wind:22, pressure:1020, vis:10.0, condition:'Clouds',       desc:'Partly cloudy',    code:802 },
+  melbourne:     { city:'Melbourne',     country:'AU', temp:13, feels:11, humidity:68, wind:20, pressure:1018, vis:9.5,  condition:'Rain',         desc:'Light rain',       code:500 },
+};
+
+export default cities;
